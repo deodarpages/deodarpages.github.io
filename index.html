@@ -85,7 +85,7 @@ body{background:radial-gradient(120% 60% at 50% 0,#17295c,#070d1c 70%) #070d1c}
 <div class="card privacy" id="privacy"><h2>Your words stay private</h2>
 <p class="promise">We don’t sell your information. Your story is not shown on this website.</p>
 <h3>What reaches the author</h3><p>Only your name or nickname, and any story, feedback or advice you choose to send. Your name and the time you enter it are saved through Zapier in the author's private Google Drive. Stories are sent through Google Forms. Feedback and advice travel by email through FormSubmit.</p>
-<h3>What stays on your phone</h3><p>Your reading progress, reading time, history, badges, bookmarks, saved passages, saved quotes and text settings.</p>
+<h3>What stays on your phone</h3><p>Your reading progress, reading time, history, badges, bookmarks, saved passages, saved quotes, text settings, and your profile name, photo and bio.</p>
 <h3>No ads, no added trackers</h3><p>The host, GitHub, may keep basic technical records such as your IP address. YouTube and Instagram have their own rules.</p>
 <h3>Stay safe</h3><p>Please don’t send passwords, addresses or phone numbers. To ask for your message to be deleted, email <a href="mailto:amanshan172026@gmail.com">amanshan172026@gmail.com</a>.</p></div></section>
 
@@ -286,5 +286,27 @@ addEventListener("hashchange",after);after();drawLib();
 document.body.prepend(el("a",{className:"skip",href:"#",textContent:"Skip to content",onclick:e=>{e.preventDefault();const m=document.querySelector("main");m.tabIndex=-1;m.focus()}}));
 all("[data-shelf] img, [data-cover]").forEach(i=>i.alt="");
 document.querySelector("nav.tabs").setAttribute("aria-label","Main");$("dlg").setAttribute("aria-label","Details");
+</script>
+<style>
+.me{text-align:center}.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:grid;place-items:center;margin:0 auto 8px;font-size:40px;background:var(--bg)}
+.me .bio{white-space:pre-wrap;overflow-wrap:anywhere}.me form{text-align:left}
+</style>
+<script>
+const meBox=el("div",{className:"card me"});
+document.querySelector('[data-page="profile"] h2').before(meBox);
+const myName=()=>get("profile",{}).name||get("visitor","")||"Reader";
+function showMe(){const p=get("profile",{});
+ meBox.replaceChildren(p.photo?el("img",{className:"avatar",src:p.photo,alt:"Your photo"}):el("div",{className:"avatar",textContent:myName()[0].toUpperCase(),ariaHidden:"true"}),el("h2",{textContent:myName()}),el("p",{className:"bio",textContent:p.bio||"No bio yet."}),btn("Edit profile",editMe,true))}
+function editMe(){const p=get("profile",{});let photo=p.photo||"";
+ const name=el("input",{id:"p_name",maxLength:40,value:myName()}),bio=el("textarea",{id:"p_bio",maxLength:160,value:p.bio||""}),file=el("input",{id:"p_photo",type:"file",accept:"image/*"}),msg=el("p",{role:"status"});
+ file.onchange=()=>{const f=file.files[0];if(!f)return;const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{const c=el("canvas",{width:240,height:240}),s=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,240,240);photo=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(url);msg.textContent="Photo ready. Tap Save."};
+  img.onerror=()=>{msg.textContent="That photo could not be opened. Try another one."};img.src=url};
+ meBox.replaceChildren(el("form",{onsubmit:e=>{e.preventDefault();const data={name:name.value.trim(),bio:bio.value.trim(),photo};
+   try{localStorage.setItem("profile",JSON.stringify(data));showMe()}catch(x){msg.textContent="Could not save on this phone."}}},
+  el("label",{htmlFor:"p_photo",textContent:"Photo"}),file,el("p",{},btn("Remove photo",()=>{photo="";file.value="";msg.textContent="Photo removed. Tap Save."})),
+  el("label",{htmlFor:"p_name",textContent:"Name"}),name,el("label",{htmlFor:"p_bio",textContent:"Bio"}),bio,
+  el("p",{className:"tag",textContent:"Your profile stays on this phone."}),el("div",{className:"row"},el("button",{className:"gold",textContent:"Save"}),btn("Cancel",showMe)),msg))}
+addEventListener("hashchange",()=>{if(location.hash==="#profile")showMe()});showMe();
 </script>
 </body></html>
