@@ -120,8 +120,8 @@ function form(kind){
   const d=new FormData(f);d.append("_subject","Deodar Pages: "+cfg[4]);if(book&&kind!=="visitor"&&kind!=="story")d.append("book",BOOKS[book].title);
   if(kind==="visitor"){put("visitor",box.value.trim());gate(false)}
   b.disabled=true;msg.textContent="Sending...";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{Accept:"application/json"},body:d}),j=await r.json();if(!r.ok||String(j.success)!=="true")throw 0;f.reset();msg.textContent="Sent. Thank you."}
-  catch(x){msg.textContent="It could not be sent. Your words are still here, so please try again."}b.disabled=false};
+  try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{Accept:"application/json"},body:d}),j=await r.json();if(!r.ok||String(j.success)!=="true")throw j.message||("Error "+r.status);f.reset();msg.textContent="Sent. Thank you."}
+  catch(x){msg.textContent="It could not be sent. Your words are still here, so please try again. Reason: "+(x.message||x)}b.disabled=false};
  return f}
 all("[data-form]").forEach(d=>d.append(form(d.dataset.form)));
 function gate(on){$("gate").hidden=!on;$("app").inert=on;document.body.style.overflow=on?"hidden":""}
