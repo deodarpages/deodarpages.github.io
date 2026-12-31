@@ -38,37 +38,6 @@ dialog{width:min(440px,94vw);max-height:80vh;background:var(--card);color:var(--
 #gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}
 .pot{position:absolute;left:-9999px}label{display:block;margin:10px 0 4px}
 .badge{border:1px solid var(--line);border-radius:12px;padding:10px;flex:1 1 140px;text-align:center}.badge.off{opacity:.4}
-
-/* new home design */
-body{padding-bottom:160px}
-body{background:radial-gradient(120% 60% at 50% 0,#17295c,#070d1c 70%) #070d1c}
-.hero{background:none;padding-top:40px}
-.hero h1{font-size:clamp(40px,12vw,64px);line-height:1.05;letter-spacing:-.5px;color:#f6dfa6;text-shadow:0 0 32px #e0b86666}
-.hero>p{color:var(--mute);font-style:italic}
-.hero .shelf{margin-top:28px;gap:20px}
-.hero .bk{width:148px}.hero .bk img{width:148px;height:222px;box-shadow:-6px 0 0 #0006,0 0 34px #e0b86655,0 20px 30px #000c;transition:transform .2s}
-.hero .bk:active img,.hero .bk:hover img{transform:translateY(-8px) rotate(-2deg)}
-.card{border-radius:6px 22px 22px 6px;border-left:4px solid var(--gold)}
-.card.privacy{background:#f6e7bf;color:#1c1606;border:0;border-radius:28px;padding:34px 20px;margin-top:44px;box-shadow:0 0 0 6px #070d1c,0 0 0 8px var(--gold),0 20px 50px #000a;font-size:17px}
-.privacy h2{color:#1c1606;font-size:clamp(36px,11vw,56px);line-height:1.05;text-align:center}
-.privacy .lock{font-size:64px;text-align:center;line-height:1.2}
-.privacy .promise{font-size:22px;text-align:center;font-weight:700}
-.privacy h3{margin-top:22px;padding-top:16px;border-top:1px solid #1c160633;font-size:21px}
-.privacy a{color:#5a3d00;overflow-wrap:anywhere}
-
-/* compact home */
-.hero{padding-top:20px}
-.hero h1{font-size:clamp(34px,10vw,52px)}
-.hero>p{margin:6px 0}
-.hero .shelf{margin-top:14px;gap:18px}
-.shelf .bk,.hero .bk{width:116px}.shelf .bk img,.hero .bk img{width:116px;height:174px}
-.hero .soon{margin-top:12px;font-size:14px}
-.hero svg{max-width:420px}
-.card{margin-top:14px}
-.card.privacy{margin-top:30px;padding:26px 18px}
-.pick{display:flex;gap:14px;align-items:flex-start}
-.pick img{width:84px;height:126px;object-fit:cover;border-radius:3px 8px 8px 3px;flex:none}
-.pick p{margin:4px 0 10px}.tag{color:var(--mute);font-size:14px}
 </style></head><body>
 <div id="bar"></div>
 <div id="app">
@@ -77,23 +46,23 @@ body{background:radial-gradient(120% 60% at 50% 0,#17295c,#070d1c 70%) #070d1c}
 
 <main>
 <section data-page="home">
-<div class="hero"><h1>Stories to sit with</h1><p>Two books, free to read.</p><div class="shelf" data-shelf></div><p><a class="btn" href="#library">Open the library</a></p><p class="soon">✦ More coming soon ✦</p>
+<div class="hero"><h1>Stories to sit with</h1><p>Two books, free to read.</p><div class="shelf" data-shelf></div><p class="soon">✦ More coming soon ✦</p>
 <svg viewBox="0 0 360 120" aria-hidden="true"><path d="M0 80L60 35L110 70L170 25L240 72L300 38L360 75V120H0Z" fill="#132449"/><g fill="#050a17" id="trees"></g><ellipse cx="180" cy="100" rx="70" ry="14" fill="#e0b866" opacity=".25"/><path d="M180 108Q150 88 112 96V104Q150 98 180 114Q210 98 248 104V96Q210 88 180 108Z" fill="#e0b866"/></svg></div>
 <div class="wrap">
 <div class="card"><h2>Daily quote</h2><p id="quote"></p></div>
 <div class="card" id="resume" hidden></div>
-<div class="card privacy" id="privacy"><h2>Your words stay private</h2>
-<p class="promise">We don’t sell your information. Your story is not shown on this website.</p>
-<h3>What reaches the author</h3><p>Only your name or nickname, and any story, feedback or advice you choose to send. Your name and the time you enter it are saved through Zapier in the author's private Google Drive. Stories are sent through Google Forms. Feedback and advice travel by email through FormSubmit.</p>
-<h3>What stays on your phone</h3><p>Your reading progress, reading time, history, badges, bookmarks, saved passages, saved quotes, text settings, and your profile name, photo and bio.</p>
-<h3>No ads, no added trackers</h3><p>The host, GitHub, may keep basic technical records such as your IP address. YouTube and Instagram have their own rules.</p>
-<h3>Stay safe</h3><p>Please don’t send passwords, addresses or phone numbers. To ask for your message to be deleted, email <a href="mailto:amanshan172026@gmail.com">amanshan172026@gmail.com</a>.</p></div></section>
+<div class="card privacy" id="privacy"><h2>🔒 Your Privacy</h2>
+<p><b>What is sent to the author:</b> the name or nickname you enter, and any story, feedback or advice you choose to send. These travel by email through a form service called FormSubmit.</p>
+<p><b>What stays on your phone:</b> reading progress, reading time, badges and text settings.</p>
+<p><b>No ads or tracking tools are added by this site.</b> The host, GitHub, may keep basic technical records such as your IP address. YouTube and Instagram have their own rules.</p>
+<p>Please do not send passwords, addresses or phone numbers. To ask for your message to be deleted, email <a href="mailto:amanshan172026@gmail.com">amanshan172026@gmail.com</a>.</p></div>
+</div></section>
 
 <section data-page="library" class="wrap" hidden><h2>Library</h2><div class="shelf" data-shelf></div><p class="soon">✦ More coming soon ✦</p></section>
-<section data-page="discover" class="wrap" hidden><h2>Discover</h2><p>Which book suits you today?</p><div class="card pick"><img data-cover="grief" alt=""><div><h3>The Art of Grieving</h3><span class="tag">Grief and healing</span><p><strong>Pick this if</strong> you have lost someone you love.</p><p>Short chapters with questions to reflect on.</p><a class="btn" href="#read-grief">Read now</a></div></div><div class="card pick"><img data-cover="winters" alt=""><div><h3>Sixteen Winters</h3><span class="tag">Life story</span><p><strong>Pick this if</strong> you want to follow one life and its friendships.</p><p>A life story by AS. The last two chapters are hidden.</p><a class="btn" href="#read-winters">Read now</a></div></div><div class="card"><h3>Have a story of your own?</h3><a class="btn" href="#story">Share Your Story</a></div></section>
+<section data-page="discover" class="wrap" hidden><h2>Discover</h2><div class="card"><h3>More coming soon</h3><p>New books will appear here.</p></div><div class="card"><h3>Have a story of your own?</h3><a class="btn" href="#story">Share Your Story</a></div></section>
 <section data-page="profile" class="wrap" hidden><h2>Your reading</h2><div class="card" id="stats"></div><h2 style="margin-top:20px">Achievement badges</h2><div class="row" id="badges"></div></section>
-<section data-page="about" class="wrap" hidden><p><a class="btn" href="#home">← Home</a></p><h2>About the Author: AS</h2><p>AS writes about loss and about the years that shape a person.</p><p>AS prefers to keep personal details private.</p><p data-social></p></section>
-<section data-page="story" class="wrap" hidden><p><a class="btn" href="#home">← Home</a></p><h2>Share Your Story</h2><p>Write only what you are comfortable sharing. It goes privately to the author and is not shown on this site.</p><p><a class="btn" href="https://forms.gle/qWQZ7YSGztQfHUyRA" target="_blank" rel="noopener">Write your story</a></p><p>This opens a Google Form. Please do not add passwords, addresses or phone numbers.</p></section>
+<section data-page="about" class="wrap" hidden><p><a class="btn" href="#home">← Home</a></p><h2>About the Author: AS</h2><p>The author does not create his own stories.</p><p>Every story you read here is given by people, from their real lives, memories, and experiences. The author is only responsible for elaborating and paraphrasing them, turning their simple words into a story worth reading.</p><p>The story is theirs. The words are his.</p><p data-social></p></section>
+<section data-page="story" class="wrap" hidden><p><a class="btn" href="#home">← Home</a></p><h2>Share Your Story</h2><p>Write only what you are comfortable sharing. It goes privately to the author and is not shown on this site.</p><div data-form="story"></div></section>
 
 <section data-page="read" class="wrap" hidden>
 <div class="extra"><p><a class="btn" href="#home">← Home</a></p><h2 id="title"></h2>
@@ -130,20 +99,19 @@ function form(kind){
  if(kind!=="visitor"&&kind!=="feedback")f.append(el("label",{textContent:"Name (optional)"}),el("input",{name:"name",ariaLabel:"Name (optional)"}));
  if(kind==="story")f.append(el("label",{},el("input",{type:"checkbox",required:true,style:"width:auto"})," I agree to send my story to the author."));
  f.append(el("p",{},b),msg);
- if(kind==="visitor")f.append(el("p",{textContent:"Your name and the time you enter it are saved privately for the author. You can use a nickname. See Privacy at the bottom of the home page."}));
+ if(kind==="visitor")f.append(el("p",{textContent:"Your name is sent to the author. See Privacy at the bottom of the home page."}));
  f.onsubmit=async e=>{e.preventDefault();if(!box.value.trim())return;
   const d=new FormData(f);d.append("_subject","Deodar Pages: "+cfg[4]);if(book&&kind!=="visitor"&&kind!=="story")d.append("book",BOOKS[book].title);
-  if(kind==="visitor"){const n=box.value.trim();put("visitor",n);gate(false);if(!d.get("_honey"))fetch("https://hooks.zapier.com/hooks/catch/29994675/7IcuyWrXhjakr8Cl/?name="+encodeURIComponent(n),{mode:"no-cors",keepalive:true}).catch(()=>{});return}
+  if(kind==="visitor"){put("visitor",box.value.trim());gate(false)}
   b.disabled=true;msg.textContent="Sending...";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{Accept:"application/json"},body:d}),j=await r.json();if(!r.ok||String(j.success)!=="true")throw j.message||("Error "+r.status);f.reset();msg.textContent="Sent. Thank you."}
-  catch(x){msg.textContent="It could not be sent. Your words are still here, so please try again. Reason: "+(x.message||x)}b.disabled=false};
+  try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{Accept:"application/json"},body:d}),j=await r.json();if(!r.ok||String(j.success)!=="true")throw 0;f.reset();msg.textContent="Sent. Thank you."}
+  catch(x){msg.textContent="It could not be sent. Your words are still here, so please try again."}b.disabled=false};
  return f}
 all("[data-form]").forEach(d=>d.append(form(d.dataset.form)));
 function gate(on){$("gate").hidden=!on;$("app").inert=on;document.body.style.overflow=on?"hidden":""}
 if(!get("visitor",""))gate(true);
 
 /* shelves, links, trees */
-all("[data-cover]").forEach(i=>i.src=BOOKS[i.dataset.cover].img);
 all("[data-shelf]").forEach(s=>Object.entries(BOOKS).forEach(([k,b])=>s.append(el("a",{className:"bk",href:"#read-"+k},el("img",{src:b.img,alt:""}),b.title))));
 all("[data-social]").forEach(p=>p.append("Follow the author: ",el("a",{href:"https://www.youtube.com/@Scandinaviandefense",target:"_blank",rel:"noopener",textContent:"YouTube"})," · ",el("a",{href:"https://www.instagram.com/_stilleord/",target:"_blank",rel:"noopener",textContent:"Instagram"})));
 for(let x=4;x<360;x+=14){const h=18+(x*7)%23,p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",`M${x} ${104-h}l9 ${h}h-18z M0 0`);$("trees").append(p)}
@@ -152,7 +120,7 @@ $("quote").textContent=QUOTES[Math.floor((Date.now()-new Date().getTimezoneOffse
 
 /* reader */
 const pct=()=>{const r=$("reader"),t=r.offsetTop,span=r.offsetHeight-innerHeight*.6;return Math.max(0,Math.min(100,Math.round(100*(scrollY-t+80)/Math.max(1,span))))};
-function open_(k){book=k;const r=$("reader");r.innerHTML=BOOKS[k].html;$("title").textContent=BOOKS[k].title;$("pdf").href=k==="winters"?"sixteen-winters.pdf":"the-art-of-grieving.pdf";$("pdf").download=BOOKS[k].title+".pdf";
+function open_(k){book=k;const r=$("reader");r.innerHTML=BOOKS[k].html;$("title").textContent=BOOKS[k].title;$("pdf").hidden=k!=="winters";
  $("chap").replaceChildren(...[...r.querySelectorAll("h2")].map((h,i)=>new Option(h.textContent,i)));style_();
  const today=new Date().toDateString();if(!stats.days.includes(today))stats.days.push(today);stats.max[k]??=0;put("stats",stats);
  setTimeout(()=>{if(book===k&&stats.pos[k])scrollTo(0,stats.pos[k])},60)}
@@ -181,7 +149,7 @@ $("speak").onclick=()=>{if(!tts){$("speak").textContent="Not supported here";ret
 /* profile */
 function profile(){const m=Math.floor(stats.secs/60),g=stats.max.grief||0,w=stats.max.winters||0;
  $("stats").replaceChildren(...[`Reading time: ${m} min`,`Days read: ${stats.days.length}`,`The Art of Grieving: ${g}%`,`Sixteen Winters: ${w}%`].map(t=>el("p",{textContent:t})));
- $("badges").replaceChildren(...[["First Page",stats.days.length>0],["10 Minutes",m>=10],["3 Days",stats.days.length>=3],["Listener",stats.heard],["Halfway",g>=50||w>=50],["Both Books",g>=90&&w>=90]].map(([n,ok])=>el("div",{className:"badge"+(ok?"":" off"),textContent:n+(ok?"":" (locked)")})))}
+ $("badges").replaceChildren(...[["📖 First Page",stats.days.length>0],["⏳ 10 Minutes",m>=10],["🔥 3 Days",stats.days.length>=3],["🎧 Listener",stats.heard],["🏔 Halfway",g>=50||w>=50],["🌲 Both Books",g>=90&&w>=90]].map(([n,ok])=>el("div",{className:"badge"+(ok?"":" off"),textContent:n+(ok?"":" (locked)")})))}
 
 /* helper: fixed answers, not AI */
 const HELP=[["About The Art of Grieving","griev|art of","It is about finding your way after losing someone you love, in short chapters with questions to reflect on."],["About Sixteen Winters","winter|sixteen","It is a life story by AS. The last two chapters are hidden."],["Is it free?","free|price|cost","Yes, both books are free to read."],["How do I listen?","listen|voice|audio","Open a book and tap Listen. You can choose a voice and speed."],["Can I read offline?","offline|internet","Yes. Open the site once while online, then it can open without internet."],["Who is the author?","author|who","The author writes as AS and keeps personal details private."]];
@@ -197,7 +165,7 @@ const menu=v=>{$("menu").hidden=!v;$("menuBtn").setAttribute("aria-expanded",v)}
 addEventListener("click",()=>menu(false));addEventListener("keydown",e=>{if(e.key==="Escape"){menu(false);focus_(false)}});
 $("owner").onclick=e=>{e.preventDefault();const i=el("input",{type:"password",ariaLabel:"Owner password",placeholder:"Password"}),m=el("p");
  show(el("h2",{textContent:"Owner"}),i,el("p",{},el("button",{className:"gold",textContent:"Open",onclick:async()=>{const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(i.value));if([...new Uint8Array(d)].map(n=>n.toString(16).padStart(2,"0")).join("")!==OWNER_HASH){m.textContent="Wrong password.";return}
-  show(el("h2",{textContent:"Owner"}),el("p",{textContent:"Each visitor who enters a name appears as one item in your private Drive list. Live visitor counts are not available."}),el("a",{className:"btn",href:"https://drive.google.com/drive/folders/1j1Od62Z1H3DAqv1fHux3mk_qAxBcrmML",target:"_blank",rel:"noopener",textContent:"Open visitor list"}))}})),m)};
+  show(el("h2",{textContent:"Owner"}),el("p",{textContent:"Visitor names, stories, feedback and advice arrive in your email. Live visitor counts are not available."}),el("a",{className:"btn",href:"https://mail.google.com",target:"_blank",rel:"noopener",textContent:"Open Gmail"}))}})),m)};
 function route(){stop();focus_(false);menu(false);$("dlg").close();let h=location.hash.slice(1)||"home",k=null;if(h.startsWith("read-")&&BOOKS[h.slice(5)]){k=h.slice(5);h="read"}
  if(!document.querySelector(`[data-page="${h}"]`)||(h==="read"&&!k))h="home";book=null;$("bar").style.width=0;
  all("[data-page]").forEach(s=>s.hidden=s.dataset.page!==h);all("nav.tabs a").forEach(a=>a.hash==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
@@ -205,108 +173,4 @@ function route(){stop();focus_(false);menu(false);$("dlg").close();let h=locatio
  const c=$("resume"),last=Object.keys(BOOKS).find(x=>stats.max[x]>0);if(last){c.hidden=false;c.replaceChildren(el("h2",{textContent:"Continue reading"}),el("p",{textContent:`${BOOKS[last].title}: ${stats.max[last]}% read`}),el("a",{className:"btn",href:"#read-"+last,textContent:"Continue"}))}}
 addEventListener("hashchange",route);route();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
-</script><style>
-:focus-visible{outline:3px solid #ffd978;outline-offset:3px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:30;background:var(--gold);color:#221700;padding:8px 12px;border-radius:8px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.tile img{width:112px;height:168px;object-fit:cover;border-radius:3px 9px 9px 3px}
-.tile h3{font-size:17px;margin:8px 0 2px}.tile p{font-size:14px;margin:4px 0 8px}
-.tile .row{justify-content:center}.chips{margin-top:10px}.chips [aria-pressed=true]{background:var(--gold);color:#221700}
-.tools{position:sticky;top:66px;z-index:4;background:var(--bg);padding:6px 0}.tools+p{margin:4px 0}
-.item{border-top:1px solid var(--line);padding:10px 0}.item p{margin:0 0 6px}
-</style>
-<script>
-const INFO={grief:{cat:"Grief and healing",about:"Finding your way after losing someone you love, in short chapters with questions to reflect on.",pdf:"the-art-of-grieving.pdf"},winters:{cat:"Life story",about:"A life story by AS. The last two chapters are hidden.",pdf:"sixteen-winters.pdf"}};
-const lib={marks:get("marks",[]),passages:get("passages",[]),quotes:get("quotes",[]),history:get("history",{})};
-const keep=k=>put(k,lib[k]);
-const btn=(t,f,gold)=>el("button",{type:"button",textContent:t,className:gold?"gold":"",onclick:f});
-const link=(t,h)=>el("a",{className:"btn",href:h,textContent:t});
-const card=(title,...n)=>el("div",{className:"card"},el("h3",{textContent:title}),...n);
-const parts=()=>[...$("reader").querySelectorAll("h2,h3,p,li")].filter(e=>!e.closest(".blur"));
-const spot=()=>Math.max(0,parts().findIndex(e=>e.getBoundingClientRect().bottom>140));
-const chapterAt=e=>{let name="Start";for(const h of $("reader").querySelectorAll("h2"))if(h===e||h.compareDocumentPosition(e)&4)name=h.textContent;return name};
-let jump=null;
-function go(k,i){jump={k,i};if(location.hash==="#read-"+k)after();else location.hash="read-"+k}
-async function shareText(text,msg){try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);msg.textContent="Copied."}}catch(e){if(e.name!=="AbortError")msg.textContent="Could not share."}}
-async function copyText(text,msg){try{await navigator.clipboard.writeText(text);msg.textContent="Copied."}catch(e){msg.textContent="Could not copy."}}
-
-/* book details */
-function details(k){const b=BOOKS[k],tmp=el("div");tmp.innerHTML=b.html;
- show(el("h2",{textContent:b.title}),el("p",{className:"tag",textContent:INFO[k].cat+" · by AS"}),el("p",{textContent:INFO[k].about}),
- el("h3",{textContent:"Chapters"}),el("ul",{},...[...tmp.querySelectorAll("h2")].filter(h=>!h.closest(".blur")).map(h=>el("li",{textContent:h.textContent}))),
- el("div",{className:"row"},link("Read","#read-"+k),el("a",{className:"btn",href:INFO[k].pdf,download:b.title+".pdf",textContent:"Download PDF"})))}
-
-/* library: search, categories, two columns */
-const libPage=document.querySelector('[data-page="library"]');let cat="All";
-const search=el("input",{type:"search",placeholder:"Search by title or topic",ariaLabel:"Search books",oninput:()=>drawLib()}),grid=el("div",{className:"grid"}),none=el("p",{role:"status"});
-const chips=el("div",{className:"row chips"},...["All",...Object.values(INFO).map(i=>i.cat)].map(c=>btn(c,()=>{cat=c;drawLib()})));
-libPage.replaceChildren(el("h2",{textContent:"Library"}),search,chips,grid,none);
-function drawLib(){const q=search.value.trim().toLowerCase();[...chips.children].forEach(c=>c.setAttribute("aria-pressed",c.textContent===cat));
- const list=Object.keys(BOOKS).filter(k=>(cat==="All"||INFO[k].cat===cat)&&[BOOKS[k].title,INFO[k].cat,INFO[k].about,"AS"].join(" ").toLowerCase().includes(q));
- grid.replaceChildren(...list.map(k=>el("div",{className:"tile"},el("img",{src:BOOKS[k].img,alt:"Cover of "+BOOKS[k].title}),el("h3",{textContent:BOOKS[k].title}),el("p",{className:"tag",textContent:INFO[k].cat}),el("p",{textContent:INFO[k].about}),el("div",{className:"row"},link("Read","#read-"+k),btn("Details",()=>details(k))))));
- none.textContent=list.length?"":"No book matches your search."}
-
-/* discover: recommendations, new arrivals, quotes */
-const disc=document.querySelector('[data-page="discover"]'),recBox=el("div"),news=card("New and updated",...["31 Dec 2026: Search, bookmarks, saved passages and quotes added.","31 Dec 2026: The Art of Grieving can now be downloaded."].map(t=>el("p",{textContent:t}))),qMsg=el("p",{role:"status"}),qList=el("details",{},el("summary",{textContent:"Browse all quotes"}));
-QUOTES.forEach(t=>qList.append(el("div",{className:"item"},el("p",{textContent:t}),quoteButtons(t,qMsg))));
-disc.append(recBox,news,card("Quotes",qList,qMsg));
-function quoteButtons(t,msg){return el("div",{className:"row"},btn("Save",()=>{if(!lib.quotes.includes(t)){lib.quotes.unshift(t);keep("quotes")}msg.textContent="Saved. See Profile."}),btn("Copy",()=>copyText(t,msg)),btn("Share",()=>shareText(t,msg)))}
-const dMsg=el("p",{role:"status"});$("quote").after(quoteButtons($("quote").textContent,dMsg),dMsg);
-function recommend(){const k=Object.keys(BOOKS).sort((a,b)=>(stats.max[a]||0)-(stats.max[b]||0))[0];
- recBox.replaceChildren(card("Recommended for you",el("p",{textContent:BOOKS[k].title+": "+((stats.max[k]||0)?"you have the most left to read here.":"you have not started this one yet.")}),link("Open","#read-"+k)))}
-
-/* reader: bookmarks and saved passages */
-let picked="";document.addEventListener("selectionchange",()=>{const s=getSelection();if(s.rangeCount&&$("reader").contains(s.anchorNode)&&s.toString().trim())picked=s.toString().trim().slice(0,600)});
-const rMsg=el("p",{role:"status"});
-$("reader").before(el("div",{className:"row extra tools"},
- btn("🔖 Bookmark",()=>{const i=spot(),e=parts()[i];if(!e)return;lib.marks.unshift({k:book,i,ch:chapterAt(e),text:e.textContent.slice(0,80),at:Date.now()});keep("marks");rMsg.textContent="Bookmarked. See Profile."}),
- btn("✎ Save passage",()=>{if(!picked){rMsg.textContent="First long-press some words in the book to select them.";return}const i=parts().findIndex(e=>e.textContent.includes(picked.split("\n")[0]));lib.passages.unshift({k:book,i:Math.max(0,i),text:picked,at:Date.now()});keep("passages");picked="";getSelection().removeAllRanges();rMsg.textContent="Passage saved. See Profile."})),rMsg);
-
-/* profile: history, bookmarks, passages, quotes */
-const saved=el("div");document.querySelector('[data-page="profile"]').append(saved);
-function section(title,empty,items){return card(title,...(items.length?items:[el("p",{textContent:empty})]))}
-function entry(key,x,head,msg){return el("div",{className:"item"},el("p",{className:"tag",textContent:head}),el("p",{textContent:x.text}),el("div",{className:"row"},btn("Go there",()=>go(x.k,x.i),true),btn("Copy",()=>copyText(x.text,msg)),btn("Remove",()=>{lib[key].splice(lib[key].indexOf(x),1);keep(key);drawSaved()})))}
-function drawSaved(){const msg=el("p",{role:"status"});
- const hist=Object.entries(lib.history).filter(([k])=>BOOKS[k]).sort((a,b)=>b[1].at-a[1].at).map(([k,h])=>el("div",{className:"item"},el("p",{textContent:`${BOOKS[k].title} · ${h.ch} · ${stats.max[k]||0}% read`}),el("p",{className:"tag",textContent:"Last opened "+new Date(h.at).toLocaleDateString()}),link("Continue","#read-"+k)));
- saved.replaceChildren(section("Reading history","Books you open will appear here.",hist),
-  section("Bookmarks","No bookmarks yet.",lib.marks.map(x=>entry("marks",x,BOOKS[x.k].title+" · "+x.ch,msg))),
-  section("Saved passages","No saved passages yet.",lib.passages.map(x=>entry("passages",x,BOOKS[x.k].title,msg))),
-  section("Saved quotes","No saved quotes yet.",lib.quotes.map(t=>el("div",{className:"item"},el("p",{textContent:t}),el("div",{className:"row"},btn("Copy",()=>copyText(t,msg)),btn("Share",()=>shareText(t,msg)),btn("Remove",()=>{lib.quotes.splice(lib.quotes.indexOf(t),1);keep("quotes");drawSaved()}))))),msg)}
-
-let lastSeen=0;addEventListener("scroll",()=>{if(!book||Date.now()-lastSeen<1000)return;lastSeen=Date.now();const e=parts()[spot()];if(e){lib.history[book]={ch:chapterAt(e),at:Date.now()};keep("history")}},{passive:true});
-function after(){rMsg.textContent="";picked="";const h=location.hash.slice(1);
- if(book){lib.history[book]={ch:lib.history[book]?.ch||"Start",at:Date.now()};keep("history")}
- if(jump&&jump.k===book){const {i}=jump;jump=null;setTimeout(()=>parts()[i]?.scrollIntoView({block:"center"}),150)}
- if(h==="library")drawLib();if(h==="discover")recommend();if(h==="profile")drawSaved()}
-addEventListener("hashchange",after);after();drawLib();
-
-/* accessibility */
-document.body.prepend(el("a",{className:"skip",href:"#",textContent:"Skip to content",onclick:e=>{e.preventDefault();const m=document.querySelector("main");m.tabIndex=-1;m.focus()}}));
-all("[data-shelf] img, [data-cover]").forEach(i=>i.alt="");
-document.querySelector("nav.tabs").setAttribute("aria-label","Main");$("dlg").setAttribute("aria-label","Details");
-</script>
-<style>
-.me{text-align:center}.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:grid;place-items:center;margin:0 auto 8px;font-size:40px;background:var(--bg)}
-.me .bio{white-space:pre-wrap;overflow-wrap:anywhere}.me form{text-align:left}
-</style>
-<script>
-const meBox=el("div",{className:"card me"});
-document.querySelector('[data-page="profile"] h2').before(meBox);
-const myName=()=>get("profile",{}).name||get("visitor","")||"Reader";
-function showMe(){const p=get("profile",{});
- meBox.replaceChildren(p.photo?el("img",{className:"avatar",src:p.photo,alt:"Your photo"}):el("div",{className:"avatar",textContent:myName()[0].toUpperCase(),ariaHidden:"true"}),el("h2",{textContent:myName()}),el("p",{className:"bio",textContent:p.bio||"No bio yet."}),btn("Edit profile",editMe,true))}
-function editMe(){const p=get("profile",{});let photo=p.photo||"";
- const name=el("input",{id:"p_name",maxLength:40,value:myName()}),bio=el("textarea",{id:"p_bio",maxLength:160,value:p.bio||""}),file=el("input",{id:"p_photo",type:"file",accept:"image/*"}),msg=el("p",{role:"status"});
- file.onchange=()=>{const f=file.files[0];if(!f)return;const url=URL.createObjectURL(f),img=new Image();
-  img.onload=()=>{const c=el("canvas",{width:240,height:240}),s=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,240,240);photo=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(url);msg.textContent="Photo ready. Tap Save."};
-  img.onerror=()=>{msg.textContent="That photo could not be opened. Try another one."};img.src=url};
- meBox.replaceChildren(el("form",{onsubmit:e=>{e.preventDefault();const data={name:name.value.trim(),bio:bio.value.trim(),photo};
-   try{localStorage.setItem("profile",JSON.stringify(data));showMe()}catch(x){msg.textContent="Could not save on this phone."}}},
-  el("label",{htmlFor:"p_photo",textContent:"Photo"}),file,el("p",{},btn("Remove photo",()=>{photo="";file.value="";msg.textContent="Photo removed. Tap Save."})),
-  el("label",{htmlFor:"p_name",textContent:"Name"}),name,el("label",{htmlFor:"p_bio",textContent:"Bio"}),bio,
-  el("p",{className:"tag",textContent:"Your profile stays on this phone."}),el("div",{className:"row"},el("button",{className:"gold",textContent:"Save"}),btn("Cancel",showMe)),msg))}
-addEventListener("hashchange",()=>{if(location.hash==="#profile")showMe()});showMe();
-</script>
-</body></html>
+</script></body></html>
