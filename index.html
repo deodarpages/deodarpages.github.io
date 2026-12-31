@@ -38,6 +38,22 @@ dialog{width:min(440px,94vw);max-height:80vh;background:var(--card);color:var(--
 #gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}
 .pot{position:absolute;left:-9999px}label{display:block;margin:10px 0 4px}
 .badge{border:1px solid var(--line);border-radius:12px;padding:10px;flex:1 1 140px;text-align:center}.badge.off{opacity:.4}
+
+/* new home design */
+body{background:radial-gradient(120% 60% at 50% 0,#17295c,#070d1c 70%) #070d1c}
+.hero{background:none;padding-top:40px}
+.hero h1{font-size:clamp(40px,12vw,64px);line-height:1.05;letter-spacing:-.5px;color:#f6dfa6;text-shadow:0 0 32px #e0b86666}
+.hero>p{color:var(--mute);font-style:italic}
+.hero .shelf{margin-top:28px;gap:20px}
+.hero .bk{width:148px}.hero .bk img{width:148px;height:222px;box-shadow:-6px 0 0 #0006,0 0 34px #e0b86655,0 20px 30px #000c;transition:transform .2s}
+.hero .bk:active img,.hero .bk:hover img{transform:translateY(-8px) rotate(-2deg)}
+.card{border-radius:6px 22px 22px 6px;border-left:4px solid var(--gold)}
+.card.privacy{background:#f6e7bf;color:#1c1606;border:0;border-radius:28px;padding:34px 20px;margin-top:44px;box-shadow:0 0 0 6px #070d1c,0 0 0 8px var(--gold),0 20px 50px #000a;font-size:17px}
+.privacy h2{color:#1c1606;font-size:clamp(36px,11vw,56px);line-height:1.05;text-align:center}
+.privacy .lock{font-size:64px;text-align:center;line-height:1.2}
+.privacy .promise{font-size:22px;text-align:center;font-weight:700}
+.privacy h3{margin-top:22px;padding-top:16px;border-top:1px solid #1c160633;font-size:21px}
+.privacy a{color:#5a3d00;overflow-wrap:anywhere}
 </style></head><body>
 <div id="bar"></div>
 <div id="app">
@@ -51,12 +67,12 @@ dialog{width:min(440px,94vw);max-height:80vh;background:var(--card);color:var(--
 <div class="wrap">
 <div class="card"><h2>Daily quote</h2><p id="quote"></p></div>
 <div class="card" id="resume" hidden></div>
-<div class="card privacy" id="privacy"><h2>🔒 Your Privacy</h2>
-<p><b>What is sent to the author:</b> the name or nickname you enter, and any story, feedback or advice you choose to send. These travel by email through a form service called FormSubmit.</p>
-<p><b>What stays on your phone:</b> reading progress, reading time, badges and text settings.</p>
-<p><b>No ads or tracking tools are added by this site.</b> The host, GitHub, may keep basic technical records such as your IP address. YouTube and Instagram have their own rules.</p>
-<p>Please do not send passwords, addresses or phone numbers. To ask for your message to be deleted, email <a href="mailto:amanshan172026@gmail.com">amanshan172026@gmail.com</a>.</p></div>
-</div></section>
+<div class="card privacy" id="privacy"><h2>Your words stay private</h2>
+<p class="promise">We don’t sell or share your information. Your story is not shown on this website.</p>
+<h3>What reaches the author</h3><p>Only your name or nickname, and any story, feedback or advice you choose to send. It travels by email through a form service called FormSubmit.</p>
+<h3>What stays on your phone</h3><p>Your reading progress, reading time, badges and text settings.</p>
+<h3>No ads, no added trackers</h3><p>The host, GitHub, may keep basic technical records such as your IP address. YouTube and Instagram have their own rules.</p>
+<h3>Stay safe</h3><p>Please don’t send passwords, addresses or phone numbers. To ask for your message to be deleted, email <a href="mailto:amanshan172026@gmail.com">amanshan172026@gmail.com</a>.</p></div></section>
 
 <section data-page="library" class="wrap" hidden><h2>Library</h2><div class="shelf" data-shelf></div><p class="soon">✦ More coming soon ✦</p></section>
 <section data-page="discover" class="wrap" hidden><h2>Discover</h2><div class="card"><h3>More coming soon</h3><p>New books will appear here.</p></div><div class="card"><h3>Have a story of your own?</h3><a class="btn" href="#story">Share Your Story</a></div></section>
@@ -149,7 +165,7 @@ $("speak").onclick=()=>{if(!tts){$("speak").textContent="Not supported here";ret
 /* profile */
 function profile(){const m=Math.floor(stats.secs/60),g=stats.max.grief||0,w=stats.max.winters||0;
  $("stats").replaceChildren(...[`Reading time: ${m} min`,`Days read: ${stats.days.length}`,`The Art of Grieving: ${g}%`,`Sixteen Winters: ${w}%`].map(t=>el("p",{textContent:t})));
- $("badges").replaceChildren(...[["📖 First Page",stats.days.length>0],["⏳ 10 Minutes",m>=10],["🔥 3 Days",stats.days.length>=3],["🎧 Listener",stats.heard],["🏔 Halfway",g>=50||w>=50],["🌲 Both Books",g>=90&&w>=90]].map(([n,ok])=>el("div",{className:"badge"+(ok?"":" off"),textContent:n+(ok?"":" (locked)")})))}
+ $("badges").replaceChildren(...[["First Page",stats.days.length>0],["10 Minutes",m>=10],["3 Days",stats.days.length>=3],["Listener",stats.heard],["Halfway",g>=50||w>=50],["Both Books",g>=90&&w>=90]].map(([n,ok])=>el("div",{className:"badge"+(ok?"":" off"),textContent:n+(ok?"":" (locked)")})))}
 
 /* helper: fixed answers, not AI */
 const HELP=[["About The Art of Grieving","griev|art of","It is about finding your way after losing someone you love, in short chapters with questions to reflect on."],["About Sixteen Winters","winter|sixteen","It is a life story by AS. The last two chapters are hidden."],["Is it free?","free|price|cost","Yes, both books are free to read."],["How do I listen?","listen|voice|audio","Open a book and tap Listen. You can choose a voice and speed."],["Can I read offline?","offline|internet","Yes. Open the site once while online, then it can open without internet."],["Who is the author?","author|who","The author writes as AS and keeps personal details private."]];
